@@ -1,0 +1,27 @@
+import pandas as pd
+import numpy as np
+
+data = {
+    'Name': ['Amit', 'Riya', 'Raj', 'Neha', 'Amit'],
+    'Age': [20, 21, np.nan, 22, 20],
+    'Salary': [20000, 25000, 30000, np.nan, 20000],
+    'City': ['Rajkot', 'Surat', 'Rajkot', 'Ahmedabad', 'Rajkot']
+}
+
+df = pd.DataFrame(data)
+
+print("Original Data:")
+print(df)
+
+# Remove duplicates
+df = df.drop_duplicates()
+
+# Fill missing values
+df['Age'] = df['Age'].fillna(df['Age'].mean())
+df['Salary'] = df['Salary'].fillna(df['Salary'].mean())
+
+# Encoding
+df = pd.get_dummies(df, columns=['City'], dtype=int)
+
+print("\nPreprocessed Data:")
+print(df)
